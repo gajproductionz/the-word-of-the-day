@@ -38,16 +38,32 @@ export default function Header() {
     };
   }, [open]);
 
+  // Only the homepage and devotional pages open with a dark, full-bleed
+  // photo directly under the header — everywhere else the page background
+  // is already light ivory, where the original always-charcoal text was
+  // already correct. Measured contrast of the default charcoal nav text
+  // against a dark hero photo: ~1.1:1 (WCAG AA needs 4.5:1) — a real,
+  // confirmed failure, not a false positive, since "transparent" header
+  // text has no scrim of its own to fall back on there.
+  const hasHero = pathname === "/" || pathname.startsWith("/devotional/");
+  const overHero = hasHero && !scrolled && !open;
+
   return (
     <header
       className={`sticky top-0 z-50 transition-colors duration-500 ${
-        scrolled || open ? "bg-ivory/90 backdrop-blur-sm border-b border-charcoal/10" : "bg-transparent"
+        scrolled || open
+          ? "bg-ivory/90 backdrop-blur-sm border-b border-charcoal/10"
+          : overHero
+            ? "bg-gradient-to-b from-near-black/55 to-transparent"
+            : "bg-transparent"
       }`}
     >
       <div className="mx-auto flex max-w-[1400px] items-center justify-between px-5 py-4 sm:px-8">
         <Link
           href="/"
-          className="font-serif text-[0.95rem] leading-tight tracking-wide text-charcoal"
+          className={`font-serif text-[0.95rem] leading-tight tracking-wide transition-colors ${
+            overHero ? "text-ivory" : "text-charcoal"
+          }`}
           aria-label="The Word of the Day, home"
         >
           <span className="block">THE WORD</span>
@@ -56,7 +72,9 @@ export default function Header() {
 
         <nav
           aria-label="Primary"
-          className="hidden items-center gap-8 font-sans text-[0.72rem] font-medium tracking-[0.14em] text-charcoal lg:flex"
+          className={`hidden items-center gap-8 font-sans text-[0.72rem] font-medium tracking-[0.14em] transition-colors lg:flex ${
+            overHero ? "text-ivory" : "text-charcoal"
+          }`}
         >
           {navLinks.map((link) => (
             <Link
@@ -77,7 +95,9 @@ export default function Header() {
           <Link
             href="/devotionals"
             aria-label="Search devotionals"
-            className="hidden rounded-full p-2 text-charcoal transition-colors hover:text-forest sm:inline-flex"
+            className={`hidden rounded-full p-2 transition-colors hover:text-forest sm:inline-flex ${
+              overHero ? "text-ivory" : "text-charcoal"
+            }`}
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="1.6" />
@@ -86,7 +106,9 @@ export default function Header() {
           </Link>
           <Link
             href="/#receive-the-word"
-            className="hidden rounded-full border border-charcoal/30 px-4 py-2 font-sans text-[0.68rem] font-semibold tracking-[0.14em] text-charcoal transition-colors hover:border-forest hover:text-forest md:inline-flex"
+            className={`hidden rounded-full border px-4 py-2 font-sans text-[0.68rem] font-semibold tracking-[0.14em] transition-colors hover:border-forest hover:text-forest md:inline-flex ${
+              overHero ? "border-ivory/40 text-ivory" : "border-charcoal/30 text-charcoal"
+            }`}
           >
             RECEIVE THE WORD
           </Link>
@@ -100,10 +122,10 @@ export default function Header() {
             className="flex h-9 w-9 flex-col items-center justify-center gap-[5px] lg:hidden"
           >
             <span
-              className={`h-px w-5 bg-charcoal transition-transform duration-300 ${open ? "translate-y-[3px] rotate-45" : ""}`}
+              className={`h-px w-5 transition-transform duration-300 ${overHero ? "bg-ivory" : "bg-charcoal"} ${open ? "translate-y-[3px] rotate-45" : ""}`}
             />
             <span
-              className={`h-px w-5 bg-charcoal transition-transform duration-300 ${open ? "-translate-y-[3px] -rotate-45" : ""}`}
+              className={`h-px w-5 transition-transform duration-300 ${overHero ? "bg-ivory" : "bg-charcoal"} ${open ? "-translate-y-[3px] -rotate-45" : ""}`}
             />
           </button>
         </div>
