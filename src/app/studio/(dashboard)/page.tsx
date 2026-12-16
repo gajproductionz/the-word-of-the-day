@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getSession } from "@/lib/auth";
-import { getStudioFeaturedDevotional, getDevotionalEngagement, getDashboardCounts } from "@/lib/studio/queries";
+import {
+  getStudioFeaturedDevotional,
+  getDevotionalEngagement,
+  getDashboardCounts,
+  getTrafficSummary,
+} from "@/lib/studio/queries";
 import { formatShortDate } from "@/lib/date";
 
 export const metadata: Metadata = { title: "Studio" };
@@ -16,9 +21,10 @@ const statusLabel: Record<string, string> = {
 
 export default async function StudioHomePage() {
   const session = await getSession();
-  const [{ devotional, state }, counts] = await Promise.all([
+  const [{ devotional, state }, counts, traffic] = await Promise.all([
     getStudioFeaturedDevotional(),
     getDashboardCounts(),
+    getTrafficSummary(),
   ]);
   const engagement = devotional ? await getDevotionalEngagement(devotional.id) : null;
   const firstName = (session?.name || "there").split(" ")[0];
@@ -136,6 +142,31 @@ export default async function StudioHomePage() {
             <p className="mt-1 font-sans text-[0.65rem] tracking-[0.1em] text-charcoal/50">{stat.label}</p>
           </Link>
         ))}
+      </section>
+
+      <section className="mt-12">
+        <div className="flex items-center justify-between">
+          <p className="font-sans text-xs font-semibold tracking-[0.18em] text-gold-ink">SITE TRAFFIC</p>
+          <Link
+            href="/studio/analytics"
+            className="font-sans text-xs font-semibold tracking-[0.1em] text-charcoal/60 hover:text-forest"
+          >
+            FULL ANALYTICS →
+          </Link>
+        </div>
+        <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-4">
+          {[
+            { label: "READERS TODAY", value: traffic.readersToday },
+            { label: "UNIQUE TODAY", value: traffic.uniqueToday },
+            { label: "READERS (7 DAYS)", value: traffic.readers7d },
+            { label: "UNIQUE VISITORS (7 DAYS)", value: traffic.uniqueVisitors7d },
+          ].map((stat) => (
+            <div key={stat.label} className="rounded-sm border border-charcoal/10 px-4 py-5">
+              <p className="font-serif text-3xl text-charcoal">{stat.value}</p>
+              <p className="mt-1 font-sans text-[0.65rem] tracking-[0.1em] text-charcoal/50">{stat.label}</p>
+            </div>
+          ))}
+        </div>
       </section>
     </div>
   );

@@ -84,6 +84,32 @@ export async function getDevotionalForEdit(id: string) {
   });
 }
 
+/**
+ * Site-wide traffic — every public page, not just devotional reads (see
+ * getDevotionalEngagement above for that). Shared by the Studio Home
+ * dashboard and the full Analytics page so both read the same numbers.
+ */
+export async function getTrafficSummary() {
+  const now = new Date();
+  const startOfToday = new Date(now);
+  startOfToday.setUTCHours(0, 0, 0, 0);
+  const sevenDaysAgo = new Date(now.getTime() - 7 * 86400000);
+
+  const uniqueSessions = (where: object) =>
+    db.analyticsEvent
+      .findMany({ where, select: { sessionId: true }, distinct: ["sessionId"] })
+      .then((rows) => rows.length);
+
+  const [readersToday, uniqueToday, readers7d, uniqueVisitors7d] = await Promise.all([
+    db.analyticsEvent.count({ where: { type: "PAGE_VIEW", createdAt: { gte: startOfToday } } }),
+    uniqueSessions({ type: "PAGE_VIEW", createdAt: { gte: startOfToday } }),
+    db.analyticsEvent.count({ where: { type: "PAGE_VIEW", createdAt: { gte: sevenDaysAgo } } }),
+    uniqueSessions({ type: "PAGE_VIEW", createdAt: { gte: sevenDaysAgo } }),
+  ]);
+
+  return { readersToday, uniqueToday, readers7d, uniqueVisitors7d };
+}
+
 export async function getDashboardCounts() {
   const [draft, scheduled, published, subscribers, newPrayers] = await Promise.all([
     db.devotional.count({ where: { status: "DRAFT" } }),

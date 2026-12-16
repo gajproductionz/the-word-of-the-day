@@ -1,25 +1,18 @@
 import type { Metadata } from "next";
 import { db } from "@/lib/db";
+import { getTrafficSummary } from "@/lib/studio/queries";
 
 export const metadata: Metadata = { title: "Analytics" };
 export const dynamic = "force-dynamic";
 
-function startOfToday(): Date {
-  const d = new Date();
-  d.setUTCHours(0, 0, 0, 0);
-  return d;
-}
-
 export default async function AnalyticsPage() {
-  const today = startOfToday();
   // This is a dynamic (force-dynamic) Server Component — "now" is meant
   // to be computed fresh on every request, not memoized for idempotency.
   // eslint-disable-next-line react-hooks/purity
   const last30 = new Date(Date.now() - 30 * 86400000);
 
   const [
-    todaysViews,
-    uniqueSessionsToday,
+    traffic,
     mostRead,
     topNeeds,
     emailSubscribers,
@@ -29,10 +22,7 @@ export default async function AnalyticsPage() {
     prayerPrayed,
     shares,
   ] = await Promise.all([
-    db.analyticsEvent.count({ where: { type: "PAGE_VIEW", createdAt: { gte: today } } }),
-    db.analyticsEvent
-      .findMany({ where: { type: "PAGE_VIEW", createdAt: { gte: today } }, select: { sessionId: true }, distinct: ["sessionId"] })
-      .then((rows) => rows.length),
+    getTrafficSummary(),
     db.analyticsEvent.groupBy({
       by: ["devotionalId"],
       where: { type: "PAGE_VIEW", devotionalId: { not: null }, createdAt: { gte: last30 } },
@@ -75,8 +65,10 @@ export default async function AnalyticsPage() {
 
       <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
         {[
-          { label: "READERS TODAY", value: todaysViews },
-          { label: "UNIQUE TODAY", value: uniqueSessionsToday },
+          { label: "READERS TODAY", value: traffic.readersToday },
+          { label: "UNIQUE TODAY", value: traffic.uniqueToday },
+          { label: "READERS (7 DAYS)", value: traffic.readers7d },
+          { label: "UNIQUE VISITORS (7 DAYS)", value: traffic.uniqueVisitors7d },
           { label: "EMAIL SUBSCRIBERS", value: emailSubscribers },
           { label: "PUSH SUBSCRIBERS", value: pushSubscribers },
           { label: "I RECEIVED THIS WORD", value: wordReceivedCount },
