@@ -85,8 +85,12 @@ model Devotional {
   // layer (set-and-unset in a transaction), not the schema.
   featured  Boolean          @default(false)
 
-  audioUrl      String?
-  audioDuration Int?
+  audioUrl        String?
+  audioDuration   Int?
+  // Array of paragraph strings, same shape as `reflection` — null/empty
+  // means no transcript, in which case the player never shows a
+  // transcript toggle at all rather than an empty one.
+  audioTranscript Json?
 
   // --- Distribution ---
   emailEnabled  Boolean   @default(true)

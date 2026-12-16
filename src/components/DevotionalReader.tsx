@@ -4,6 +4,7 @@ import { estimateReadingTime } from "@/lib/readingTime";
 import type { ResolvedImage } from "@/content/types";
 import DevotionalImage from "./DevotionalImage";
 import ReadingProgress from "./ReadingProgress";
+import AudioPlayer from "./AudioPlayer";
 import Reveal from "./Reveal";
 import RevealText from "./RevealText";
 
@@ -17,6 +18,10 @@ export interface DevotionalReaderData {
   reflection: string[];
   reflectionQuestion: string;
   prayer: string;
+  /** Absent for every devotional until a real recording exists — the player only renders when this is set. */
+  audioUrl?: string;
+  audioDuration?: number;
+  audioTranscript?: string[];
 }
 
 interface DevotionalReaderProps {
@@ -72,6 +77,12 @@ export default function DevotionalReader({
 
       <div className="mx-auto max-w-3xl px-5 py-16 sm:px-6 sm:py-24">
         {readerControls}
+
+        {d.audioUrl && (
+          <div className="mb-10">
+            <AudioPlayer src={d.audioUrl} duration={d.audioDuration} transcript={d.audioTranscript} />
+          </div>
+        )}
 
         {d.scriptureText && (
           <RevealText

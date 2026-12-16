@@ -69,6 +69,12 @@ export interface Devotional {
   seoDescription: string;
   published: boolean;
   featured?: boolean;
+  /** Absent for every devotional until a real recording exists — AudioPlayer.tsx only ever renders when this is set. */
+  audioUrl?: string;
+  /** Seconds — shown immediately as the player's duration, before the audio file's own metadata has loaded over the network. */
+  audioDuration?: number;
+  /** Paragraph strings, same shape as `reflection`. Absent/empty means the player shows no transcript toggle. */
+  audioTranscript?: string[];
 }
 
 export interface EmotionWord {

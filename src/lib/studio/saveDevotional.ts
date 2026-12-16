@@ -1,4 +1,5 @@
 import { db } from "@/lib/db";
+import { Prisma } from "@prisma/client";
 import type { DevotionalInput } from "@/lib/validation";
 import type { Devotional as PrismaDevotional, Topic as PrismaTopic, Series as PrismaSeries } from "@prisma/client";
 
@@ -63,6 +64,10 @@ export async function buildDevotionalData(input: DevotionalInput) {
     socialEnabled: input.socialEnabled,
     audioUrl: input.audioUrl || null,
     audioDuration: input.audioDuration ?? null,
+    audioTranscript:
+      input.audioTranscript && input.audioTranscript.length > 0
+        ? (input.audioTranscript as Prisma.InputJsonValue)
+        : Prisma.JsonNull,
   };
 
   return { fields, topicIds };

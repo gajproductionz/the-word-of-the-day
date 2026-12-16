@@ -50,6 +50,9 @@ export default async function EditWordPage({ params }: PageProps) {
     emailEnabled: devotional.emailEnabled,
     pushEnabled: devotional.pushEnabled,
     socialEnabled: devotional.socialEnabled,
+    audioUrl: devotional.audioUrl ?? "",
+    audioDuration: devotional.audioDuration,
+    audioTranscript: (devotional.audioTranscript as string[] | null) ?? [],
   };
 
   return (

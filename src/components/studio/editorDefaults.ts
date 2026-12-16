@@ -30,5 +30,8 @@ export function emptyForm(): EditorFormState {
     emailEnabled: true,
     pushEnabled: true,
     socialEnabled: false,
+    audioUrl: "",
+    audioDuration: null,
+    audioTranscript: [],
   };
 }

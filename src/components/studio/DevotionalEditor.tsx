@@ -38,6 +38,10 @@ export interface EditorFormState {
   emailEnabled: boolean;
   pushEnabled: boolean;
   socialEnabled: boolean;
+  audioUrl: string;
+  audioDuration: number | null;
+  /** One paragraph per line in the textarea — see the AUDIO section below. */
+  audioTranscript: string[];
 }
 
 interface DevotionalEditorProps {
@@ -519,6 +523,60 @@ export default function DevotionalEditor({
 
           <details className="rounded-sm border border-charcoal/10 p-4">
             <summary className="cursor-pointer font-sans text-xs font-semibold tracking-[0.1em] text-charcoal/70">
+              AUDIO (OPTIONAL)
+            </summary>
+            <div className="mt-4 space-y-4">
+              <p className="font-sans text-[0.65rem] text-charcoal/40">
+                The audio player only ever appears on the public page once a URL is set here — leave it
+                blank until a real recording exists.
+              </p>
+              <div>
+                <label className="font-sans text-[0.65rem] font-semibold tracking-[0.1em] text-charcoal/50">
+                  AUDIO URL
+                </label>
+                <input
+                  value={form.audioUrl}
+                  onChange={(e) => update("audioUrl", e.target.value)}
+                  placeholder="https://…/devotional.mp3"
+                  className="mt-1 w-full rounded-sm border border-charcoal/20 bg-white/60 px-3 py-2 font-sans text-sm outline-none focus:border-forest"
+                />
+              </div>
+              <div>
+                <label className="font-sans text-[0.65rem] font-semibold tracking-[0.1em] text-charcoal/50">
+                  DURATION (SECONDS)
+                </label>
+                <input
+                  type="number"
+                  min={1}
+                  value={form.audioDuration ?? ""}
+                  onChange={(e) => update("audioDuration", e.target.value ? Number(e.target.value) : null)}
+                  className="mt-1 w-32 rounded-sm border border-charcoal/20 bg-white/60 px-3 py-2 font-sans text-sm outline-none focus:border-forest"
+                />
+                <p className="mt-1 font-sans text-[0.65rem] text-charcoal/40">
+                  Shown immediately in the player, before the audio file itself has loaded.
+                </p>
+              </div>
+              <div>
+                <label className="font-sans text-[0.65rem] font-semibold tracking-[0.1em] text-charcoal/50">
+                  TRANSCRIPT (BLANK LINE BETWEEN PARAGRAPHS)
+                </label>
+                <textarea
+                  value={form.audioTranscript.join("\n\n")}
+                  onChange={(e) =>
+                    update(
+                      "audioTranscript",
+                      e.target.value.trim() ? e.target.value.split(/\n\s*\n/) : []
+                    )
+                  }
+                  rows={6}
+                  className="mt-1 w-full resize-y rounded-sm border border-charcoal/20 bg-white/60 px-4 py-3 font-serif text-sm leading-relaxed outline-none focus:border-forest"
+                />
+              </div>
+            </div>
+          </details>
+
+          <details className="rounded-sm border border-charcoal/10 p-4">
+            <summary className="cursor-pointer font-sans text-xs font-semibold tracking-[0.1em] text-charcoal/70">
               DISTRIBUTION
             </summary>
             <div className="mt-4 space-y-3">
@@ -610,6 +668,9 @@ export default function DevotionalEditor({
             reflection: form.reflection,
             reflectionQuestion: form.reflectionQuestion,
             prayer: form.prayer,
+            audioUrl: form.audioUrl || undefined,
+            audioDuration: form.audioDuration ?? undefined,
+            audioTranscript: form.audioTranscript,
           }}
           featuredImage={form.featuredImage}
           featuredImageAlt={form.featuredImageAlt}

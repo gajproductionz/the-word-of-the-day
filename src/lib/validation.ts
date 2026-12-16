@@ -35,6 +35,7 @@ export const devotionalInputSchema = z.object({
   socialEnabled: z.boolean().default(false),
   audioUrl: z.string().trim().nullable().optional(),
   audioDuration: z.coerce.number().int().positive().nullable().optional(),
+  audioTranscript: z.array(z.string()).nullable().optional(),
 });
 
 export type DevotionalInput = z.infer<typeof devotionalInputSchema>;

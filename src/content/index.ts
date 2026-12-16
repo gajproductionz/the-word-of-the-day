@@ -43,6 +43,9 @@ function toDevotional(row: DevotionalRow): Devotional {
     seoDescription: row.seoDescription,
     published: row.status === "PUBLISHED",
     featured: row.featured,
+    audioUrl: row.audioUrl ?? undefined,
+    audioDuration: row.audioDuration ?? undefined,
+    audioTranscript: (row.audioTranscript as string[] | null) ?? undefined,
   };
 }
 
