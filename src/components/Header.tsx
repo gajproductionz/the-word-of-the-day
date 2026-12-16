@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 
 const navLinks = [
@@ -16,6 +16,8 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     // Close the mobile menu on navigation. This syncs local UI state to an
@@ -36,6 +38,37 @@ export default function Header() {
     return () => {
       document.body.style.overflow = "";
     };
+  }, [open]);
+
+  // Keyboard behavior for the full-screen mobile menu: Escape closes it
+  // and returns focus to the toggle button, and Tab/Shift+Tab loop
+  // within the panel's own links instead of escaping into page content
+  // sitting behind it (which `inert` on the closed panel, below, keeps
+  // out of the tab order the rest of the time anyway).
+  useEffect(() => {
+    if (!open) return;
+    const focusables = panelRef.current?.querySelectorAll<HTMLElement>("a[href]");
+    focusables?.[0]?.focus();
+
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        setOpen(false);
+        toggleRef.current?.focus();
+        return;
+      }
+      if (e.key !== "Tab" || !focusables || focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
   // Only the homepage and devotional pages open with a dark, full-bleed
@@ -114,6 +147,7 @@ export default function Header() {
           </Link>
 
           <button
+            ref={toggleRef}
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
@@ -133,6 +167,8 @@ export default function Header() {
 
       <div
         id="mobile-nav"
+        ref={panelRef}
+        inert={!open}
         className={`fixed inset-x-0 top-[64px] z-40 origin-top bg-ivory transition-[transform,opacity] duration-[400ms] ease-out lg:hidden ${
           open ? "opacity-100 scale-y-100" : "pointer-events-none opacity-0 scale-y-95"
         }`}

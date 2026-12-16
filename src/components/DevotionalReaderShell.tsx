@@ -133,7 +133,7 @@ export default function DevotionalReaderShell({ devotional, heroImage, extras }:
             aria-pressed={fontScale === size}
             aria-label={`${size === "sm" ? "Smaller" : size === "lg" ? "Larger" : "Default"} text size`}
             className={`flex h-8 w-8 items-center justify-center rounded-full font-serif transition-colors ${
-              fontScale === size ? "bg-charcoal/10 text-charcoal" : "text-charcoal/40 hover:text-charcoal"
+              fontScale === size ? "bg-charcoal/10 text-charcoal" : "text-charcoal/65 hover:text-charcoal"
             } ${size === "sm" ? "text-xs" : size === "lg" ? "text-base" : "text-sm"}`}
           >
             A
