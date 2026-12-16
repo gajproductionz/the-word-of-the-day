@@ -151,6 +151,16 @@ async function seedNeedCategories() {
   console.log(`Seeded ${seedEmotions.length} "I Need a Word" categories.`);
 }
 
+/**
+ * src/data/prayers.json is empty ([]) on purpose — it previously held 4
+ * fabricated demo prayer requests with invented prayerCount values
+ * (126, 84, 61, 40), which this function published straight to the
+ * public wall with zero moderation. Both problems are fixed here: any
+ * future entries always land as NEW (never auto-published — an admin
+ * must approve via Studio's Prayer Wall review, same as a real
+ * submission through /api/prayer) and always start at prayerCount 0,
+ * never trusting a count from the source file.
+ */
 async function seedPrayers() {
   try {
     const raw = await fs.readFile(path.join(__dirname, "../src/data/prayers.json"), "utf-8");
@@ -160,7 +170,6 @@ async function seedPrayers() {
       request: string;
       isPrivate: boolean;
       shareOnWall: boolean;
-      prayerCount: number;
       createdAt: string;
     }>;
     for (const p of prayers) {
@@ -172,8 +181,8 @@ async function seedPrayers() {
           request: p.request,
           isPrivate: p.isPrivate,
           shareOnWall: p.shareOnWall,
-          status: p.isPrivate ? "PRIVATE" : p.shareOnWall ? "APPROVED_FOR_WALL" : "NEW",
-          prayerCount: p.prayerCount,
+          status: p.isPrivate ? "PRIVATE" : "NEW",
+          prayerCount: 0,
           createdAt: new Date(p.createdAt),
         },
       });

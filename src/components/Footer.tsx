@@ -8,12 +8,6 @@ const navLinks = [
   { href: "/about", label: "About" },
 ];
 
-const socials = [
-  { label: "Instagram", href: "#" },
-  { label: "Facebook", href: "#" },
-  { label: "YouTube", href: "#" },
-];
-
 export default function Footer() {
   return (
     <footer className="border-t border-charcoal/10 bg-ivory">
@@ -41,19 +35,6 @@ export default function Footer() {
               </Link>
             ))}
           </nav>
-
-          <div className="flex gap-6">
-            {socials.map((s) => (
-              <a
-                key={s.label}
-                href={s.href}
-                className="font-sans text-xs font-medium tracking-[0.12em] text-charcoal/60 transition-colors hover:text-forest"
-                aria-label={s.label}
-              >
-                {s.label.toUpperCase()}
-              </a>
-            ))}
-          </div>
         </div>
 
         <div className="mt-14 flex flex-col gap-2 border-t border-charcoal/10 pt-6 text-xs text-charcoal/60 sm:flex-row sm:items-center sm:justify-between">
