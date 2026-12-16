@@ -1,11 +1,12 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, type CSSProperties } from "react";
 
 interface RevealTextProps {
   text: string;
   as?: "p" | "h1" | "h2" | "h3" | "blockquote" | "span";
   className?: string;
+  style?: CSSProperties;
   /** Milliseconds between each word's reveal. */
   stagger?: number;
   /** Starting offset (px) each word rises from. */
@@ -27,6 +28,7 @@ export default function RevealText({
   text,
   as = "span",
   className = "",
+  style,
   stagger = 35,
   y = 16,
 }: RevealTextProps) {
@@ -66,7 +68,7 @@ export default function RevealText({
   const Tag = as;
 
   return (
-    <Tag ref={containerRef as never} className={className}>
+    <Tag ref={containerRef as never} className={className} style={style}>
       {tokens.map((token, i) =>
         /^\s+$/.test(token) ? (
           token

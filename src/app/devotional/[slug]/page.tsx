@@ -5,11 +5,13 @@ import {
   getAllDevotionals,
   getDevotionalBySlug,
   getRelatedDevotional,
+  getAdjacentDevotionals,
 } from "@/content";
 import { resolveImage } from "@/lib/resolveImage";
-import DevotionalReader from "@/components/DevotionalReader";
+import DevotionalReaderShell from "@/components/DevotionalReaderShell";
 import DevotionalActions from "@/components/DevotionalActions";
 import DevotionalCard from "@/components/DevotionalCard";
+import PrevNextNav from "@/components/PrevNextNav";
 import TrackPageView from "@/components/TrackPageView";
 
 interface PageProps {
@@ -55,7 +57,10 @@ export default async function DevotionalPage({ params }: PageProps) {
   const d = await getDevotionalBySlug(slug);
   if (!d) notFound();
 
-  const related = await getRelatedDevotional(d.topics, d.slug);
+  const [related, { prev, next }] = await Promise.all([
+    getRelatedDevotional(d.topics, d.slug),
+    getAdjacentDevotionals(d.date, d.slug),
+  ]);
 
   const [heroImage, relatedImage] = await Promise.all([
     resolveImage(d),
@@ -79,36 +84,46 @@ export default async function DevotionalPage({ params }: PageProps) {
       />
 
       <TrackPageView devotionalId={d.id} />
-      <DevotionalReader devotional={d} heroImage={heroImage} />
-
-      <div className="mx-auto -mt-8 max-w-3xl px-5 pb-16 sm:px-6 sm:pb-24">
-        <DevotionalActions devotionalId={d.id} slug={d.slug} title={d.title} />
-      </div>
-
-      {related && relatedImage && (
-        <section className="mt-16 border-t border-charcoal/10 bg-ivory-deep px-5 py-20 sm:px-10">
-          <div className="mx-auto max-w-3xl">
-            <p className="font-sans text-xs font-semibold tracking-[0.16em] text-charcoal/60">
-              YOU MAY ALSO NEED
-            </p>
-            <div className="mt-6 max-w-md">
-              <DevotionalCard
-                devotional={{ ...related, resolvedImage: relatedImage }}
-                layout="image-side"
-              />
+      <DevotionalReaderShell
+        devotional={d}
+        heroImage={heroImage}
+        extras={
+          <>
+            <div className="mx-auto -mt-8 max-w-3xl px-5 pb-16 sm:px-6 sm:pb-24">
+              <DevotionalActions devotionalId={d.id} slug={d.slug} title={d.title} />
             </div>
-          </div>
-        </section>
-      )}
 
-      <div className="px-5 py-10 text-center sm:px-10">
-        <Link
-          href="/devotionals"
-          className="font-sans text-xs font-semibold tracking-[0.14em] text-charcoal/60 hover:text-forest"
-        >
-          ← BACK TO ALL DEVOTIONALS
-        </Link>
-      </div>
+            <div className="mx-auto max-w-3xl px-5 sm:px-6">
+              <PrevNextNav prev={prev} next={next} />
+            </div>
+
+            {related && relatedImage && (
+              <section className="mt-16 border-t border-charcoal/10 bg-ivory-deep px-5 py-20 sm:px-10">
+                <div className="mx-auto max-w-3xl">
+                  <p className="font-sans text-xs font-semibold tracking-[0.16em] text-charcoal/60">
+                    YOU MAY ALSO NEED
+                  </p>
+                  <div className="mt-6 max-w-md">
+                    <DevotionalCard
+                      devotional={{ ...related, resolvedImage: relatedImage }}
+                      layout="image-side"
+                    />
+                  </div>
+                </div>
+              </section>
+            )}
+
+            <div className="px-5 py-10 text-center sm:px-10">
+              <Link
+                href="/devotionals"
+                className="font-sans text-xs font-semibold tracking-[0.14em] text-charcoal/60 hover:text-forest"
+              >
+                ← BACK TO ALL DEVOTIONALS
+              </Link>
+            </div>
+          </>
+        }
+      />
     </>
   );
 }

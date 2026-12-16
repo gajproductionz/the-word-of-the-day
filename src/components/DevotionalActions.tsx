@@ -95,7 +95,17 @@ export default function DevotionalActions({ devotionalId, slug, title }: Devotio
 
       <div>
         <p className="mb-3 font-sans text-xs font-medium tracking-[0.14em] text-charcoal/60">SHARE THIS WORD</p>
-        <ShareBar title={title} url={`/devotional/${slug}`} devotionalId={devotionalId} />
+        <div className="flex flex-wrap items-center gap-3">
+          <ShareBar title={title} url={`/devotional/${slug}`} devotionalId={devotionalId} />
+          <a
+            href={`/devotional/${slug}/verse-image`}
+            download={`${slug}-verse.png`}
+            onClick={() => trackEvent("SHARE", devotionalId, { channel: "verse_image" })}
+            className="rounded-full border border-charcoal/20 px-4 py-2 font-sans text-xs font-medium tracking-wide text-charcoal transition-colors hover:border-forest hover:text-forest"
+          >
+            DOWNLOAD VERSE IMAGE
+          </a>
+        </div>
       </div>
     </div>
   );

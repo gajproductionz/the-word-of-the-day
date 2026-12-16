@@ -255,6 +255,48 @@ body {
 }
 
 /* ---------------------------------------------------------------------
+   Reader preferences: dark mode, adjustable font size, and Quiet Time —
+   all scoped to the devotional reader (DevotionalReaderShell.tsx), not
+   a site-wide retheme. Dark mode works by overriding the same CSS
+   custom properties every Tailwind color utility already reads from
+   (see the @theme inline block above — .text-charcoal resolves through
+   --color-charcoal, which is just var(--charcoal)), so no component
+   className has to change: every text-charcoal/bg-ivory/etc. utility
+   already in DevotionalReader repaints automatically within this scope.
+   ------------------------------------------------------------------- */
+[data-reader-theme="dark"] {
+  --ivory: #15140f;
+  --ivory-deep: #1c1b16;
+  --charcoal: #f1ead9;
+  --forest: #8fc9a8;
+  --gold: #d9b56a;
+  /* Contrast-checked: charcoal/forest/gold above are all 9:1+ against
+     this scope's new --ivory background. */
+}
+
+/* Three font-size steps for reading content — see the inline
+   calc(...* var(--reader-scale)) styles on DevotionalReader's scripture/
+   key-message/reflection/question/prayer text. Unset (1) elsewhere,
+   including Studio's live preview, which never sets this attribute. */
+[data-font-scale="sm"] {
+  --reader-scale: 0.9;
+}
+[data-font-scale="lg"] {
+  --reader-scale: 1.2;
+}
+
+/* Quiet Time hides the site chrome that lives outside the reader's own
+   component tree (Header/Footer/mobile nav are in the root layout) —
+   toggled via one data attribute on <html>, cleaned up on unmount/exit.
+   The exit control carries its own data attribute so it's never hidden
+   by this same rule. */
+html[data-quiet-time="true"] body > header,
+html[data-quiet-time="true"] body > footer,
+html[data-quiet-time="true"] [data-mobile-bottom-nav] {
+  display: none;
+}
+
+/* ---------------------------------------------------------------------
    Brand language: a small, recurring visual system built around LIGHT
    as the metaphor for God's presence (darkness → light, waiting →
    revelation). Four devices, used consistently rather than everywhere:

@@ -193,6 +193,35 @@ export async function getEmotionWords(): Promise<EmotionWord[]> {
   });
 }
 
+/**
+ * The devotional published just before and just after this one, by
+ * date — for the reader's Previous/Next navigation. "Previous" is
+ * older (published before), "Next" is newer (published after), like
+ * paging back and forward through a daily journal.
+ */
+export async function getAdjacentDevotionals(
+  date: string,
+  excludeSlug: string
+): Promise<{ prev: Devotional | null; next: Devotional | null }> {
+  const current = new Date(date);
+  const [prevRow, nextRow] = await Promise.all([
+    db.devotional.findFirst({
+      where: { status: "PUBLISHED", date: { lt: current }, slug: { not: excludeSlug } },
+      include,
+      orderBy: { date: "desc" },
+    }),
+    db.devotional.findFirst({
+      where: { status: "PUBLISHED", date: { gt: current }, slug: { not: excludeSlug } },
+      include,
+      orderBy: { date: "asc" },
+    }),
+  ]);
+  return {
+    prev: prevRow ? toDevotional(prevRow) : null,
+    next: nextRow ? toDevotional(nextRow) : null,
+  };
+}
+
 export async function getRelatedDevotional(
   topics: Topic[],
   excludeSlug: string

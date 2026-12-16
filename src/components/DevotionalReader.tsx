@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { formatLongDate } from "@/lib/date";
 import { estimateReadingTime } from "@/lib/readingTime";
 import type { ResolvedImage } from "@/content/types";
@@ -23,6 +24,8 @@ interface DevotionalReaderProps {
   heroImage: ResolvedImage;
   /** Off in Studio's live preview — there's nothing real to save/share yet. */
   showReadingProgress?: boolean;
+  /** The reader-preferences toolbar (font size / dark mode / Quiet Time) — see DevotionalReaderShell.tsx. Absent in Studio's preview. */
+  readerControls?: ReactNode;
 }
 
 /**
@@ -35,6 +38,7 @@ export default function DevotionalReader({
   devotional: d,
   heroImage,
   showReadingProgress = true,
+  readerControls,
 }: DevotionalReaderProps) {
   const minutes = estimateReadingTime(d.scriptureText, d.keyMessage, d.reflection, d.reflectionQuestion, d.prayer);
 
@@ -67,12 +71,15 @@ export default function DevotionalReader({
       </header>
 
       <div className="mx-auto max-w-3xl px-5 py-16 sm:px-6 sm:py-24">
+        {readerControls}
+
         {d.scriptureText && (
           <RevealText
             as="blockquote"
             text={`“${d.scriptureText}”`}
             stagger={20}
-            className="block border-l-2 border-gold/50 pl-6 font-serif text-2xl italic leading-relaxed text-charcoal/90 sm:text-3xl"
+            className="block border-l-2 border-gold/50 pl-6 font-serif italic leading-relaxed text-charcoal/90"
+            style={{ fontSize: "calc(clamp(1.5rem, 1.3rem + 1vw, 1.875rem) * var(--reader-scale, 1))" }}
           />
         )}
 
@@ -82,7 +89,10 @@ export default function DevotionalReader({
               <p className="font-sans text-xs font-semibold tracking-[0.16em] text-charcoal/60">
                 KEY MESSAGE
               </p>
-              <p className="mt-3 font-serif text-2xl leading-snug text-forest sm:text-3xl">
+              <p
+                className="mt-3 font-serif leading-snug text-forest"
+                style={{ fontSize: "calc(clamp(1.5rem, 1.3rem + 1vw, 1.875rem) * var(--reader-scale, 1))" }}
+              >
                 {d.keyMessage}
               </p>
             </div>
@@ -97,9 +107,8 @@ export default function DevotionalReader({
             {d.reflection.map((paragraph, i) => (
               <Reveal key={i} delay={i * 0.05}>
                 <p
-                  className={`font-serif text-lg leading-[1.75] text-charcoal/90 sm:text-xl ${
-                    i === 0 ? "drop-cap" : ""
-                  }`}
+                  className={`font-serif leading-[1.75] text-charcoal/90 ${i === 0 ? "drop-cap" : ""}`}
+                  style={{ fontSize: "calc(clamp(1.125rem, 1.05rem + 0.4vw, 1.25rem) * var(--reader-scale, 1))" }}
                 >
                   {paragraph}
                 </p>
@@ -114,7 +123,10 @@ export default function DevotionalReader({
               <p className="font-sans text-xs font-semibold tracking-[0.16em] text-charcoal/60">
                 TODAY&apos;S QUESTION
               </p>
-              <p className="mt-3 font-serif text-xl italic leading-snug text-charcoal sm:text-2xl">
+              <p
+                className="mt-3 font-serif italic leading-snug text-charcoal"
+                style={{ fontSize: "calc(clamp(1.25rem, 1.1rem + 0.8vw, 1.5rem) * var(--reader-scale, 1))" }}
+              >
                 {d.reflectionQuestion}
               </p>
             </div>
@@ -127,7 +139,10 @@ export default function DevotionalReader({
               <p className="font-sans text-xs font-semibold tracking-[0.16em] text-charcoal/60">
                 PRAYER
               </p>
-              <p className="mt-4 font-serif text-lg italic leading-[1.8] text-charcoal/90 sm:text-xl">
+              <p
+                className="mt-4 font-serif italic leading-[1.8] text-charcoal/90"
+                style={{ fontSize: "calc(clamp(1.125rem, 1.05rem + 0.4vw, 1.25rem) * var(--reader-scale, 1))" }}
+              >
                 {d.prayer}
               </p>
               <p className="mt-8 font-serif text-lg text-charcoal">

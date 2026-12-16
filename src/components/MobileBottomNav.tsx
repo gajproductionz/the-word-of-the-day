@@ -95,6 +95,7 @@ export default function MobileBottomNav() {
   return (
     <nav
       aria-label="Primary"
+      data-mobile-bottom-nav
       className="fixed inset-x-0 bottom-0 z-40 border-t border-charcoal/10 bg-ivory/95 backdrop-blur-sm sm:hidden"
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
     >
