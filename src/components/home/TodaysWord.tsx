@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { DevotionalWithImage } from "@/lib/resolveImage";
+import { estimateReadingTime } from "@/lib/readingTime";
 import DevotionalImage from "../DevotionalImage";
 import Reveal from "../Reveal";
 import RevealText from "../RevealText";
@@ -8,6 +9,7 @@ export default function TodaysWord({ devotional }: { devotional: DevotionalWithI
   const d = devotional;
   /** "ROMANS 8:28" → "8:28" — the editorial numeral watermark behind the verse. */
   const verseNumber = d.scriptureReference.match(/\d+:\d+/)?.[0];
+  const minutes = estimateReadingTime(d.scriptureText, d.keyMessage, d.reflection, d.reflectionQuestion, d.prayer);
 
   return (
     <section id="todays-word" className="relative overflow-hidden bg-ivory px-5 py-24 sm:px-10 sm:py-32">
@@ -37,7 +39,7 @@ export default function TodaysWord({ devotional }: { devotional: DevotionalWithI
 
             <Reveal delay={0.1}>
               <p className="relative mt-8 font-sans text-xs font-semibold tracking-[0.16em] text-charcoal/60">
-                {d.scriptureReference} — KJV
+                {d.scriptureReference} — KJV · {minutes} MIN READ
               </p>
             </Reveal>
             <RevealText
@@ -57,12 +59,20 @@ export default function TodaysWord({ devotional }: { devotional: DevotionalWithI
             </Reveal>
 
             <Reveal delay={0.4}>
-              <Link
-                href={`/devotional/${d.slug}`}
-                className="mt-10 inline-flex items-center gap-2 font-sans text-sm font-semibold tracking-[0.1em] text-charcoal underline-offset-4 transition-colors hover:text-forest"
-              >
-                READ THE FULL WORD →
-              </Link>
+              <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3">
+                <Link
+                  href={`/devotional/${d.slug}`}
+                  className="inline-flex items-center gap-2 font-sans text-sm font-semibold tracking-[0.1em] text-charcoal underline-offset-4 transition-colors hover:text-forest"
+                >
+                  READ THE FULL WORD →
+                </Link>
+                <Link
+                  href="/devotionals"
+                  className="font-sans text-xs font-medium tracking-[0.1em] text-charcoal/50 underline-offset-4 transition-colors hover:text-charcoal/80"
+                >
+                  BROWSE THE LIBRARY
+                </Link>
+              </div>
             </Reveal>
           </div>
 

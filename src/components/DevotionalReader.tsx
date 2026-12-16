@@ -1,4 +1,5 @@
 import { formatLongDate } from "@/lib/date";
+import { estimateReadingTime } from "@/lib/readingTime";
 import type { ResolvedImage } from "@/content/types";
 import DevotionalImage from "./DevotionalImage";
 import ReadingProgress from "./ReadingProgress";
@@ -35,6 +36,8 @@ export default function DevotionalReader({
   heroImage,
   showReadingProgress = true,
 }: DevotionalReaderProps) {
+  const minutes = estimateReadingTime(d.scriptureText, d.keyMessage, d.reflection, d.reflectionQuestion, d.prayer);
+
   return (
     <article>
       {showReadingProgress && <ReadingProgress />}
@@ -46,6 +49,8 @@ export default function DevotionalReader({
             <div className="mx-auto max-w-3xl">
               <p className="font-sans text-xs font-semibold tracking-[0.18em] text-ivory/80">
                 {d.date ? formatLongDate(d.date) : ""}
+                {d.date ? " · " : ""}
+                {minutes} MIN READ
               </p>
               <RevealText
                 as="h1"
