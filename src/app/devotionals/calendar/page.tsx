@@ -78,7 +78,7 @@ export default async function CalendarArchivePage({ searchParams }: PageProps) {
           {WEEKDAY_LABELS.map((label) => (
             <div
               key={label}
-              className="bg-ivory-deep px-2 py-2 text-center font-sans text-[0.6rem] font-semibold tracking-[0.05em] text-charcoal/50"
+              className="bg-ivory-deep px-2 py-2 text-center font-sans text-[0.6rem] font-semibold tracking-[0.05em] text-charcoal/65"
             >
               {label}
             </div>
@@ -88,7 +88,7 @@ export default async function CalendarArchivePage({ searchParams }: PageProps) {
             const entry = byDay.get(day);
             return (
               <div key={i} className="min-h-[90px] bg-ivory p-2 sm:min-h-[110px]">
-                <p className="font-sans text-xs text-charcoal/40">{day}</p>
+                <p className="font-sans text-xs text-charcoal/65">{day}</p>
                 {entry ? (
                   <Link
                     href={`/devotional/${entry.slug}`}
@@ -98,7 +98,7 @@ export default async function CalendarArchivePage({ searchParams }: PageProps) {
                     <span className="line-clamp-2 font-serif text-xs leading-snug text-charcoal transition-colors group-hover:text-forest sm:text-sm">
                       {entry.title}
                     </span>
-                    <span className="mt-0.5 hidden font-sans text-[0.6rem] text-charcoal/50 sm:block">
+                    <span className="mt-0.5 hidden font-sans text-[0.6rem] text-charcoal/65 sm:block">
                       {entry.scriptureReference}
                     </span>
                   </Link>

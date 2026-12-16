@@ -145,7 +145,7 @@ export default function LibraryFilters({ topics, books, series }: LibraryFilters
               setQuery("");
               router.push(pathname);
             }}
-            className="font-sans text-xs font-medium text-charcoal/50 underline-offset-4 hover:text-charcoal hover:underline"
+            className="font-sans text-xs font-medium text-charcoal/65 underline-offset-4 hover:text-charcoal hover:underline"
           >
             CLEAR ALL FILTERS
           </button>

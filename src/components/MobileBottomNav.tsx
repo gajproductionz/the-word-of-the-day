@@ -108,7 +108,7 @@ export default function MobileBottomNav() {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={`flex min-h-[56px] flex-col items-center justify-center gap-1 py-2 transition-colors ${
-                  active ? "text-forest" : "text-charcoal/50"
+                  active ? "text-forest" : "text-charcoal/65"
                 }`}
               >
                 {item.icon}

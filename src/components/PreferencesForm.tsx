@@ -114,7 +114,7 @@ export default function PreferencesForm({
         </select>
       </div>
 
-      <p className="font-sans text-xs text-charcoal/50" role="status">
+      <p className="font-sans text-xs text-charcoal/65" role="status">
         {saving === "saving" && "Saving…"}
         {saving === "saved" && "Saved."}
         {saving === "error" && "Couldn't save — please try again."}

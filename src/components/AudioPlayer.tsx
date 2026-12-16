@@ -111,7 +111,7 @@ export default function AudioPlayer({ src, duration: fallbackDuration, transcrip
             onChange={handleSeek}
             className="w-full accent-forest"
           />
-          <div className="mt-1 flex justify-between font-sans text-[0.65rem] text-charcoal/50">
+          <div className="mt-1 flex justify-between font-sans text-[0.65rem] text-charcoal/65">
             <span>{formatTime(currentTime)}</span>
             <span>{formatTime(duration)}</span>
           </div>

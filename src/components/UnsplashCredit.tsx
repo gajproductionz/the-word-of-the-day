@@ -27,7 +27,7 @@ export default function UnsplashCredit({
   tone = "light",
   linked = true,
 }: UnsplashCreditProps) {
-  const color = tone === "light" ? "text-ivory/70 hover:text-ivory" : "text-charcoal/50 hover:text-charcoal";
+  const color = tone === "light" ? "text-ivory/70 hover:text-ivory" : "text-charcoal/65 hover:text-charcoal";
 
   if (!linked) {
     return (

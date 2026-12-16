@@ -68,7 +68,7 @@ export default function TodaysWord({ devotional }: { devotional: DevotionalWithI
                 </Link>
                 <Link
                   href="/devotionals"
-                  className="font-sans text-xs font-medium tracking-[0.1em] text-charcoal/50 underline-offset-4 transition-colors hover:text-charcoal/80"
+                  className="font-sans text-xs font-medium tracking-[0.1em] text-charcoal/65 underline-offset-4 transition-colors hover:text-charcoal/80"
                 >
                   BROWSE THE LIBRARY
                 </Link>

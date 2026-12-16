@@ -21,9 +21,9 @@ function WordRow({ d }: { d: DevotionalSummary }) {
     >
       <div>
         <p className="font-serif text-lg text-charcoal">{d.title}</p>
-        <p className="mt-0.5 font-sans text-xs text-charcoal/50">{d.scriptureReference}</p>
+        <p className="mt-0.5 font-sans text-xs text-charcoal/65">{d.scriptureReference}</p>
       </div>
-      <span className="shrink-0 font-sans text-xs text-charcoal/40">{formatShortDate(d.date)}</span>
+      <span className="shrink-0 font-sans text-xs text-charcoal/65">{formatShortDate(d.date)}</span>
     </Link>
   );
 }
@@ -31,7 +31,7 @@ function WordRow({ d }: { d: DevotionalSummary }) {
 function ComingSoon({ label }: { label: string }) {
   return (
     <div className="rounded-sm border border-dashed border-charcoal/15 px-5 py-6 text-center">
-      <p className="font-sans text-xs tracking-[0.1em] text-charcoal/40">{label.toUpperCase()} — COMING SOON</p>
+      <p className="font-sans text-xs tracking-[0.1em] text-charcoal/65">{label.toUpperCase()} — COMING SOON</p>
     </div>
   );
 }
@@ -86,7 +86,7 @@ export default function JourneyPage() {
             : "Tap “I Received This Word” on any devotional to start counting."}
         </p>
         {hydrated && streak > 0 && (
-          <p className="mt-3 font-sans text-xs text-charcoal/50">
+          <p className="mt-3 font-sans text-xs text-charcoal/65">
             {(() => {
               const next = streakMilestones.find((m) => m.days > streak);
               return next
@@ -101,10 +101,10 @@ export default function JourneyPage() {
         <p className="font-sans text-xs font-semibold tracking-[0.16em] text-charcoal/60">SAVED DEVOTIONALS</p>
         <div className="mt-4">
           {loading ? (
-            <p className="font-sans text-sm italic text-charcoal/40">Loading…</p>
+            <p className="font-sans text-sm italic text-charcoal/65">Loading…</p>
           ) : saved.length === 0 ? (
             <div className="rounded-sm border border-dashed border-charcoal/15 px-5 py-8 text-center">
-              <p className="font-serif text-lg italic text-charcoal/50">
+              <p className="font-serif text-lg italic text-charcoal/65">
                 Nothing saved yet — look for the SAVE button on any Word.
               </p>
               <Link

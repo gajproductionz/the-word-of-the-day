@@ -61,7 +61,7 @@ export default function UnsubscribeConfirm({ token }: { token: string }) {
       <p className="mt-6">
         <Link
           href={`/preferences?token=${token}`}
-          className="font-sans text-xs text-charcoal/50 underline-offset-4 hover:text-charcoal hover:underline"
+          className="font-sans text-xs text-charcoal/65 underline-offset-4 hover:text-charcoal hover:underline"
         >
           Or manage your preferences instead →
         </Link>

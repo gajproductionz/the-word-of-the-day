@@ -19,13 +19,13 @@ function Arrow({ direction, summary }: { direction: "prev" | "next"; summary: Ad
         direction === "prev" ? "items-start border-r-0 sm:border-r" : "items-end text-right"
       }`}
     >
-      <span className="font-sans text-[0.65rem] font-semibold tracking-[0.14em] text-charcoal/50">
+      <span className="font-sans text-[0.65rem] font-semibold tracking-[0.14em] text-charcoal/65">
         {direction === "prev" ? "← PREVIOUS DAY" : "NEXT DAY →"}
       </span>
       <span className="font-serif text-lg text-charcoal transition-colors group-hover:text-forest">
         {summary.title}
       </span>
-      <span className="font-sans text-xs text-charcoal/50">{summary.scriptureReference}</span>
+      <span className="font-sans text-xs text-charcoal/65">{summary.scriptureReference}</span>
     </Link>
   );
 }

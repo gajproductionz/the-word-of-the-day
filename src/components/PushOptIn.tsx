@@ -96,7 +96,7 @@ export default function PushOptIn() {
             {status === "requesting" ? "…" : "🔔 REMIND ME"}
           </button>
           {status === "denied" && (
-            <p className="mt-3 font-sans text-xs text-charcoal/50">
+            <p className="mt-3 font-sans text-xs text-charcoal/65">
               Notifications are blocked for this site in your browser settings.
             </p>
           )}
