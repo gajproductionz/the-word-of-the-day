@@ -306,7 +306,10 @@ model AnalyticsEvent {
 
 model Settings {
   id                      String   @id @default("default")
-  defaultTimezone         String   @default("America/New_York")
+  // Atlantic Standard Time, no DST — matches the ministry's actual
+  // delivery schedule (6 AM, Monday-Friday). Admins can still change
+  // this in Studio > Settings; it's a starting default, not enforced.
+  defaultTimezone         String   @default("America/St_Thomas")
   defaultEmailDelayMinutes Int     @default(30)
   emailProvider           String   @default("console")
   pushVapidPublicKey      String?

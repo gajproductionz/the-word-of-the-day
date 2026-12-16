@@ -117,7 +117,8 @@ async function sendEmailChannel(devotionalRow: PrismaDevotional): Promise<Channe
   let failed = 0;
   for (const subscriber of subscribers) {
     const unsubscribeUrl = `${SITE_URL}/unsubscribe?token=${subscriber.unsubscribeToken}`;
-    const { subject, html, text } = buildDailyWordEmail({ devotional, unsubscribeUrl });
+    const preferencesUrl = `${SITE_URL}/preferences?token=${subscriber.unsubscribeToken}`;
+    const { subject, html, text } = buildDailyWordEmail({ devotional, unsubscribeUrl, preferencesUrl });
     const result = await provider.send({ to: subscriber.email, subject, html, text });
     if (result.success) {
       sent++;

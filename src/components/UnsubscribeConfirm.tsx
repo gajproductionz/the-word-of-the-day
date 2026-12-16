@@ -58,6 +58,14 @@ export default function UnsubscribeConfirm({ token }: { token: string }) {
       >
         {status === "loading" ? "UNSUBSCRIBING…" : "YES, UNSUBSCRIBE ME"}
       </button>
+      <p className="mt-6">
+        <Link
+          href={`/preferences?token=${token}`}
+          className="font-sans text-xs text-charcoal/50 underline-offset-4 hover:text-charcoal hover:underline"
+        >
+          Or manage your preferences instead →
+        </Link>
+      </p>
     </div>
   );
 }

@@ -12,14 +12,14 @@ interface ScheduleModalProps {
 }
 
 export default function ScheduleModal({
-  defaultTimezone = "America/New_York",
+  defaultTimezone = "America/St_Thomas",
   defaultEmailDelayMinutes = 30,
   error,
   onConfirm,
   onCancel,
 }: ScheduleModalProps) {
   const [date, setDate] = useState(() => new Date().toISOString().slice(0, 10));
-  const [time, setTime] = useState("05:30");
+  const [time, setTime] = useState("06:00");
   const [timezone, setTimezone] = useState(defaultTimezone);
   const [emailDelay, setEmailDelay] = useState(defaultEmailDelayMinutes);
   const [loading, setLoading] = useState(false);
@@ -64,6 +64,7 @@ export default function ScheduleModal({
             />
           </div>
         </div>
+        <p className="mt-2 font-sans text-xs text-charcoal/50">Suggested: 6:00 AM, Monday–Friday.</p>
 
         <div className="mt-4">
           <label className="font-sans text-[0.65rem] font-semibold tracking-[0.1em] text-charcoal/50">

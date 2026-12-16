@@ -4,6 +4,7 @@ import { SITE_URL } from "@/lib/site";
 interface DailyWordEmailInput {
   devotional: Devotional;
   unsubscribeUrl: string;
+  preferencesUrl: string;
 }
 
 /**
@@ -11,7 +12,7 @@ interface DailyWordEmailInput {
  * not contain the full devotional; its only job is getting the reader to
  * click through, per the product brief.
  */
-export function buildDailyWordEmail({ devotional: d, unsubscribeUrl }: DailyWordEmailInput) {
+export function buildDailyWordEmail({ devotional: d, unsubscribeUrl, preferencesUrl }: DailyWordEmailInput) {
   const wordUrl = `${SITE_URL}/devotional/${d.slug}`;
   const subject = `Good morning family ☀️ — ${d.title}`;
 
@@ -56,6 +57,8 @@ export function buildDailyWordEmail({ devotional: d, unsubscribeUrl }: DailyWord
             </tr>
             <tr>
               <td style="padding-top:24px;text-align:center;font-family:Arial,sans-serif;">
+                <a href="${preferencesUrl}" style="font-size:11px;color:#8a8370;text-decoration:underline;">Manage preferences</a>
+                <span style="font-size:11px;color:#8a8370;"> &middot; </span>
                 <a href="${unsubscribeUrl}" style="font-size:11px;color:#8a8370;text-decoration:underline;">Unsubscribe</a>
               </td>
             </tr>
@@ -78,6 +81,7 @@ export function buildDailyWordEmail({ devotional: d, unsubscribeUrl }: DailyWord
     "",
     "— TheWordofTheDay",
     "",
+    `Manage preferences: ${preferencesUrl}`,
     `Unsubscribe: ${unsubscribeUrl}`,
   ].join("\n");
 
