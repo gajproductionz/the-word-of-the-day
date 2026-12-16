@@ -167,6 +167,7 @@ export async function getEmotionBySlug(slug: string): Promise<EmotionWord | unde
     scriptureText: row.scriptureText,
     encouragement: row.encouragement,
     devotionalSlug: link?.devotional.slug ?? "",
+    devotionalId: link?.devotional.id ?? "",
   };
 }
 
@@ -187,6 +188,7 @@ export async function getEmotionWords(): Promise<EmotionWord[]> {
       scriptureText: cat.scriptureText,
       encouragement: cat.encouragement,
       devotionalSlug: chosen?.slug ?? "",
+      devotionalId: chosen?.id ?? "",
     };
   });
 }

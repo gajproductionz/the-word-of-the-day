@@ -1,17 +1,39 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import type { EmotionWord } from "@/content/types";
+import { isSaved, toggleSaved } from "@/lib/localJourney";
+import { SITE_URL } from "@/lib/site";
 import RevealText from "./RevealText";
 
 interface NeedAWordExperienceProps {
   emotions: EmotionWord[];
 }
 
+function trackShare(devotionalId: string, channel: string) {
+  if (!devotionalId) return;
+  fetch("/api/analytics/event", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ type: "SHARE", devotionalId, metadata: { channel, source: "need-a-word" } }),
+    keepalive: true,
+  }).catch(() => {});
+}
+
 export default function NeedAWordExperience({ emotions }: NeedAWordExperienceProps) {
   const [selected, setSelected] = useState<EmotionWord | null>(null);
   const [excluded, setExcluded] = useState<string[]>([]);
+  const [saved, setSaved] = useState(false);
+  const [shareState, setShareState] = useState<"idle" | "copied">("idle");
+
+  useEffect(() => {
+    // One-time read of client-only localStorage after mount, to avoid a
+    // server/client hydration mismatch — same pattern as DevotionalActions.tsx.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setSaved(selected ? isSaved(selected.devotionalSlug) : false);
+    setShareState("idle");
+  }, [selected]);
 
   function pick(e: EmotionWord) {
     setSelected(e);
@@ -33,6 +55,34 @@ export default function NeedAWordExperience({ emotions }: NeedAWordExperiencePro
     const next = pool[Math.floor(Math.random() * pool.length)] ?? selected;
     setSelected(next);
     setExcluded((prev) => [...prev, next.slug]);
+  }
+
+  function handleSave() {
+    if (!selected) return;
+    setSaved(toggleSaved(selected.devotionalSlug));
+  }
+
+  async function handleShare() {
+    if (!selected) return;
+    const url = new URL(`/devotional/${selected.devotionalSlug}`, SITE_URL).toString();
+    const title = `${selected.scriptureReference} — The Word of the Day`;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title, url });
+        trackShare(selected.devotionalId, "native");
+      } catch {
+        // visitor cancelled — no-op
+      }
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      setShareState("copied");
+      trackShare(selected.devotionalId, "copy_link");
+      setTimeout(() => setShareState("idle"), 2000);
+    } catch {
+      // clipboard unavailable — no-op
+    }
   }
 
   if (selected) {
@@ -67,6 +117,25 @@ export default function NeedAWordExperience({ emotions }: NeedAWordExperiencePro
             className="rounded-full border border-charcoal/20 px-7 py-3.5 font-sans text-xs font-semibold tracking-[0.14em] text-charcoal transition-colors hover:border-forest hover:text-forest"
           >
             GIVE ME ANOTHER WORD
+          </button>
+          <button
+            type="button"
+            onClick={handleSave}
+            aria-pressed={saved}
+            className={`rounded-full border px-7 py-3.5 font-sans text-xs font-semibold tracking-[0.14em] transition-colors ${
+              saved
+                ? "border-gold bg-gold/10 text-gold-ink"
+                : "border-charcoal/20 text-charcoal hover:border-forest hover:text-forest"
+            }`}
+          >
+            {saved ? "SAVED" : "SAVE THIS WORD"}
+          </button>
+          <button
+            type="button"
+            onClick={handleShare}
+            className="rounded-full border border-charcoal/20 px-7 py-3.5 font-sans text-xs font-semibold tracking-[0.14em] text-charcoal transition-colors hover:border-forest hover:text-forest"
+          >
+            {shareState === "copied" ? "LINK COPIED" : "SHARE THIS WORD"}
           </button>
         </div>
       </div>

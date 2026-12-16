@@ -78,6 +78,7 @@ export interface EmotionWord {
   scriptureText: string;
   encouragement: string;
   devotionalSlug: string;
+  devotionalId: string;
 }
 
 /** A resolved, cached Unsplash photo for one devotional (see src/data/unsplash-cache.json). */

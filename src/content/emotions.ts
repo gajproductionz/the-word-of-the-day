@@ -3,8 +3,13 @@ import type { EmotionWord } from "./types";
 /**
  * Powers "I Need A Word". Each entry maps a feeling or situation to a
  * Scripture, a short encouragement, and the devotional most relevant to it.
+ * This is prisma/seed.ts's source data only — `devotionalId` doesn't
+ * exist yet at this point (it's assigned when the row is created), so
+ * this list is typed without it; the live app reads NeedCategory rows
+ * from the database (see getEmotionWords in content/index.ts), which do
+ * carry a real devotionalId.
  */
-export const emotionWords: EmotionWord[] = [
+export const emotionWords: Omit<EmotionWord, "devotionalId">[] = [
   {
     slug: "discouraged",
     label: "I'm Discouraged",
