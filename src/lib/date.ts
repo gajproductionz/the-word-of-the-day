@@ -31,8 +31,9 @@ export function formatShortDate(iso: string): string {
   });
 }
 
-/** Common IANA timezones for the Studio's scheduling UI. */
+/** Common IANA timezones for the Studio's scheduling UI and the subscriber preferences page. */
 export const COMMON_TIMEZONES = [
+  "America/St_Thomas",
   "America/New_York",
   "America/Chicago",
   "America/Denver",
@@ -71,14 +72,57 @@ export function getTodayInTimezone(timeZone: string): string {
  * device timezone (brief section 7), so the chosen zone is applied
  * explicitly rather than relying on the browser's local interpretation.
  */
+/**
+ * Formats a UTC instant as wall-clock parts in `timeZone`, reconstructed
+ * via Date.UTC — never via `new Date(someLocalizedString)`, which parses
+ * using the *server's own* local timezone and would silently corrupt
+ * this whole calculation on any machine not running in UTC (this is
+ * exactly the bug this function used to have).
+ */
+function formatAsUtcMillis(instantMs: number, timeZone: string): number {
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat("en-US", {
+      timeZone,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false,
+    })
+      .formatToParts(new Date(instantMs))
+      .map((p) => [p.type, p.value])
+  );
+  return Date.UTC(
+    Number(parts.year),
+    Number(parts.month) - 1,
+    Number(parts.day),
+    Number(parts.hour) % 24, // some locales format midnight as "24"
+    Number(parts.minute),
+    Number(parts.second)
+  );
+}
+
 export function zonedTimeToUtc(dateStr: string, timeStr: string, timeZone: string): Date {
   const [year, month, day] = dateStr.split("-").map(Number);
   const [hour, minute] = timeStr.split(":").map(Number);
-  const asIfUtc = new Date(Date.UTC(year, month - 1, day, hour, minute));
 
-  // What does that same instant display as, in the target zone?
-  const partsInZone = new Date(asIfUtc.toLocaleString("en-US", { timeZone }));
-  const offsetMs = asIfUtc.getTime() - partsInZone.getTime();
+  // The desired wall-clock, expressed as a fixed reference point (never
+  // mutated below — each iteration's error must be measured against
+  // this, not against the evolving guess, or the correction diverges
+  // instead of converging).
+  const target = Date.UTC(year, month - 1, day, hour, minute);
 
-  return new Date(asIfUtc.getTime() + offsetMs);
+  // Start with a naive guess (treating the wall-clock values as if they
+  // were already UTC), then iteratively correct it by checking what
+  // that guess actually reads as in the target zone — converges in at
+  // most two passes since no timezone's DST offset exceeds a few hours.
+  let guess = target;
+  for (let i = 0; i < 2; i++) {
+    const asFormatted = formatAsUtcMillis(guess, timeZone);
+    guess += target - asFormatted;
+  }
+
+  return new Date(guess);
 }
