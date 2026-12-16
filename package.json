@@ -12,6 +12,7 @@
     "db:migrate": "prisma migrate dev",
     "db:seed": "tsx prisma/seed.ts",
     "db:import-archive": "tsx prisma/import-archive.ts",
+    "db:import-archive-2": "tsx prisma/import-archive-2.ts",
     "db:studio": "prisma studio"
   },
   "dependencies": {
