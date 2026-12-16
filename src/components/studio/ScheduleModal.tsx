@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { COMMON_TIMEZONES, zonedTimeToUtc } from "@/lib/date";
+import { useModalFocusTrap } from "@/lib/useModalFocusTrap";
 
 interface ScheduleModalProps {
   defaultTimezone?: string;
@@ -23,6 +24,8 @@ export default function ScheduleModal({
   const [timezone, setTimezone] = useState(defaultTimezone);
   const [emailDelay, setEmailDelay] = useState(defaultEmailDelayMinutes);
   const [loading, setLoading] = useState(false);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useModalFocusTrap(dialogRef, onCancel);
 
   async function handleConfirm() {
     setLoading(true);
@@ -37,12 +40,20 @@ export default function ScheduleModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-near-black/60 px-5">
-      <div className="w-full max-w-md rounded-sm bg-ivory p-8">
-        <p className="font-sans text-xs font-semibold tracking-[0.18em] text-gold-ink">SCHEDULE THIS WORD</p>
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="schedule-modal-title"
+        className="w-full max-w-md rounded-sm bg-ivory p-8"
+      >
+        <p id="schedule-modal-title" className="font-sans text-xs font-semibold tracking-[0.18em] text-gold-ink">
+          SCHEDULE THIS WORD
+        </p>
 
         <div className="mt-5 grid grid-cols-2 gap-4">
           <div>
-            <label className="font-sans text-[0.65rem] font-semibold tracking-[0.1em] text-charcoal/50">
+            <label className="font-sans text-[0.65rem] font-semibold tracking-[0.1em] text-charcoal/65">
               DATE
             </label>
             <input
@@ -53,7 +64,7 @@ export default function ScheduleModal({
             />
           </div>
           <div>
-            <label className="font-sans text-[0.65rem] font-semibold tracking-[0.1em] text-charcoal/50">
+            <label className="font-sans text-[0.65rem] font-semibold tracking-[0.1em] text-charcoal/65">
               TIME
             </label>
             <input
@@ -64,10 +75,10 @@ export default function ScheduleModal({
             />
           </div>
         </div>
-        <p className="mt-2 font-sans text-xs text-charcoal/50">Suggested: 6:00 AM, Monday–Friday.</p>
+        <p className="mt-2 font-sans text-xs text-charcoal/65">Suggested: 6:00 AM, Monday–Friday.</p>
 
         <div className="mt-4">
-          <label className="font-sans text-[0.65rem] font-semibold tracking-[0.1em] text-charcoal/50">
+          <label className="font-sans text-[0.65rem] font-semibold tracking-[0.1em] text-charcoal/65">
             TIMEZONE
           </label>
           <select
@@ -84,7 +95,7 @@ export default function ScheduleModal({
         </div>
 
         <div className="mt-4">
-          <label className="font-sans text-[0.65rem] font-semibold tracking-[0.1em] text-charcoal/50">
+          <label className="font-sans text-[0.65rem] font-semibold tracking-[0.1em] text-charcoal/65">
             SEND EMAIL (MINUTES AFTER PUBLISH)
           </label>
           <input

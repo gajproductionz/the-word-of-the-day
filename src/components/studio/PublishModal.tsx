@@ -1,6 +1,8 @@
 "use client";
 
+import { useRef } from "react";
 import { formatLongDate } from "@/lib/date";
+import { useModalFocusTrap } from "@/lib/useModalFocusTrap";
 
 interface PublishModalProps {
   title: string;
@@ -21,11 +23,22 @@ export default function PublishModal({
   loading,
   error,
 }: PublishModalProps) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useModalFocusTrap(dialogRef, onCancel);
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-near-black/60 px-5">
-      <div className="w-full max-w-md rounded-sm bg-ivory p-8">
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="publish-modal-title"
+        className="w-full max-w-md rounded-sm bg-ivory p-8"
+      >
         <p className="font-sans text-xs font-semibold tracking-[0.18em] text-gold-ink">READY TO PUBLISH?</p>
-        <h2 className="mt-3 font-serif text-2xl text-charcoal">{title || "Untitled Word"}</h2>
+        <h2 id="publish-modal-title" className="mt-3 font-serif text-2xl text-charcoal">
+          {title || "Untitled Word"}
+        </h2>
         <p className="mt-1 font-sans text-sm text-charcoal/60">
           {scriptureReference ? `${scriptureReference} KJV` : ""}
         </p>
