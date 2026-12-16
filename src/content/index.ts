@@ -242,6 +242,24 @@ export async function getDefaultTimezone(): Promise<string> {
   return settings.defaultTimezone;
 }
 
+/**
+ * Resolves a list of slugs (e.g. from a visitor's localStorage-backed
+ * saved/history list — see src/lib/localJourney.ts) into minimal public
+ * display data. Silently drops any slug that's unpublished or doesn't
+ * exist, and never exposes anything beyond what's already public.
+ */
+export async function getDevotionalsBySlugs(slugs: string[]): Promise<Devotional[]> {
+  if (slugs.length === 0) return [];
+  const rows = await db.devotional.findMany({
+    where: { slug: { in: slugs }, status: "PUBLISHED" },
+    include,
+  });
+  const bySlug = new Map(rows.map((r) => [r.slug, toDevotional(r)]));
+  // Preserve the caller's order (most-recent-first for history) rather
+  // than whatever order the database happens to return.
+  return slugs.map((s) => bySlug.get(s)).filter((d): d is Devotional => Boolean(d));
+}
+
 export async function getAllTopics(): Promise<Topic[]> {
   const rows = await db.topic.findMany({ orderBy: { name: "asc" } });
   return rows.map((t) => t.name) as Topic[];

@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import TrackPageView from "@/components/TrackPageView";
+import MobileBottomNav from "@/components/MobileBottomNav";
 import { SITE_URL } from "@/lib/site";
 
 const fraunces = Fraunces({
@@ -61,6 +62,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </main>
         <Footer />
+        {/* Clearance for the fixed mobile bottom nav — sits after the
+            Footer (the actual bottom of scrollable content), not before
+            it, so it never creates a gap mid-page. */}
+        <div className="h-[72px] sm:hidden" aria-hidden="true" />
+        <MobileBottomNav />
       </body>
     </html>
   );

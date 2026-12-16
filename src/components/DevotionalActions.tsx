@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useStreak, streakMilestones } from "@/lib/useStreak";
+import { isSaved, toggleSaved, recordVisit } from "@/lib/localJourney";
 import ShareBar from "./ShareBar";
 
 interface DevotionalActionsProps {
@@ -20,17 +21,6 @@ function trackEvent(type: string, devotionalId: string, metadata?: Record<string
   }).catch(() => {});
 }
 
-const SAVED_KEY = "wordoftheday_saved";
-
-function readSaved(): string[] {
-  if (typeof window === "undefined") return [];
-  try {
-    return JSON.parse(window.localStorage.getItem(SAVED_KEY) ?? "[]");
-  } catch {
-    return [];
-  }
-}
-
 export default function DevotionalActions({ devotionalId, slug, title }: DevotionalActionsProps) {
   const { streak, receivedToday, receiveToday, hydrated } = useStreak();
   const [saved, setSaved] = useState(false);
@@ -44,16 +34,12 @@ export default function DevotionalActions({ devotionalId, slug, title }: Devotio
     // One-time read of client-only localStorage after mount, to avoid a
     // server/client hydration mismatch — not syncing to an external store.
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setSaved(readSaved().includes(slug));
+    setSaved(isSaved(slug));
+    recordVisit(slug);
   }, [slug]);
 
   function toggleSave() {
-    const current = readSaved();
-    const next = current.includes(slug)
-      ? current.filter((s) => s !== slug)
-      : [...current, slug];
-    window.localStorage.setItem(SAVED_KEY, JSON.stringify(next));
-    setSaved(next.includes(slug));
+    setSaved(toggleSaved(slug));
   }
 
   const nextMilestone = streakMilestones.find((m) => m.days > streak);
