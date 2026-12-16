@@ -1,10 +1,12 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Fraunces, Inter } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import TrackPageView from "@/components/TrackPageView";
 import MobileBottomNav from "@/components/MobileBottomNav";
+import PWARegister from "@/components/PWARegister";
+import InstallPrompt from "@/components/InstallPrompt";
 import { SITE_URL } from "@/lib/site";
 
 const fraunces = Fraunces({
@@ -40,7 +42,14 @@ export const metadata: Metadata = {
     title: "The Word of the Day",
     description: "A Word for today. Faith for the journey.",
   },
-  icons: { icon: "/favicon.ico" },
+  // No explicit `icons` entry needed — src/app/favicon.ico (Next's
+  // static-file convention) plus the new icon.tsx/apple-icon.tsx
+  // (dynamic convention, for the PWA manifest's icon sizes) already
+  // auto-generate every <link rel="icon"> tag.
+};
+
+export const viewport: Viewport = {
+  themeColor: "#f7f3ec",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -51,6 +60,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <body className="min-h-full flex flex-col bg-ivory text-charcoal">
         <TrackPageView />
+        <PWARegister />
+        <InstallPrompt />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-charcoal focus:px-4 focus:py-2 focus:text-ivory focus:text-sm"

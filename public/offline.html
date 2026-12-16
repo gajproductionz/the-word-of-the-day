@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>You're offline — The Word of the Day</title>
+    <style>
+      :root { color-scheme: light; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f7f3ec;
+        color: #15140f;
+        font-family: Georgia, "Times New Roman", serif;
+        padding: 24px;
+        text-align: center;
+      }
+      .card { max-width: 420px; }
+      p.eyebrow {
+        font-family: Arial, sans-serif;
+        font-size: 11px;
+        letter-spacing: 3px;
+        color: #7a5c28;
+        text-transform: uppercase;
+        margin: 0 0 16px;
+      }
+      h1 { font-size: 32px; font-weight: normal; margin: 0 0 16px; line-height: 1.15; }
+      p.body { font-size: 16px; line-height: 1.6; color: rgba(21,20,15,0.75); margin: 0 0 28px; }
+      button {
+        font-family: Arial, sans-serif;
+        font-size: 12px;
+        letter-spacing: 1.5px;
+        font-weight: bold;
+        background: #15140f;
+        color: #f7f3ec;
+        border: none;
+        border-radius: 999px;
+        padding: 14px 28px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <p class="eyebrow">The Word of the Day</p>
+      <h1>You're offline.</h1>
+      <p class="body">
+        Any devotional you've already opened on this device is still available — try going back.
+        Everything else will be here again once you're back online.
+      </p>
+      <button onclick="location.reload()">TRY AGAIN</button>
+    </div>
+  </body>
+</html>
